@@ -1,62 +1,72 @@
-# r-ztm-f-d
+# Task Manager API
 
-# Title: Task Manager API
+A simple FastAPI-based task management backend with user authentication via JWT tokens. This project demonstrates route protection, logging, database interaction with SQLAlchemy, and basic CRUD operations.
 
-## Objective:
-Build a RESTful API for a simple task manager application using either Flask or Django. The API should allow users to perform basic CRUD operations on tasks and should include user authentication.
+## Features
 
-## Requirements:
+- User registration and login
+- JWT token generation and validation
+- Protected task routes (CRUD) requiring auth header
+- SQLAlchemy ORM models for users and tasks
+- Logging using a custom `Logger` utility
 
-1. Task Model:
+## Project Structure
 
-* Create a model for tasks with the following fields:
-** id (auto-generated)
-** title (string)
-** description (text)
-** completed (boolean)
-** created_at (timestamp)
-** updated_at (timestamp)
+```
+main.py
+requirements.txt
+app/
+├── config
+│   └── database.py
+├── dependencies
+│   └── auth_dependency.py
+├── models
+│   ├── task_model.py
+│   └── user_model.py
+├── routes
+│   ├── auth_routes.py
+│   └── task_routes.py
+├── schemas
+│   ├── task_schema.py
+│   └── user_schema.py
+├── services
+│   ├── auth_service.py
+│   └── task_service.py
+└── utils
+    ├── jwt_handler.py
+    ├── logger.py
+    └── password_handler.py
+```
 
-2. API Endpoints:
+## Setup
 
-* Implement the following endpoints:
-** GET /tasks: Retrieve a list of all tasks.
-** GET /tasks/{id}: Retrieve details of a specific task.
-** POST /tasks: Create a new task.
-** PUT /tasks/{id}: Update details of a specific task.
-** DELETE /tasks/{id}: Delete a specific task.
+1. Create a virtual environment and install dependencies:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+2. Set environment variables (e.g. in a `.env` file):
+   ```ini
+   HOST=localhost
+   USERNAME=root
+   PASSWORD=
+   DATABASE_NAME=task_manager
+   ```
+3. Run database migrations / create tables (handle externally or via SQLAlchemy).
+4. Start the server:
+   ```bash
+   uvicorn main:app --reload
+   ```
 
-3. User Authentication:
+## Usage
 
-* Implement user authentication using either JWT or session-based authentication.
-* Users should be able to register and log in.
-* Only authenticated users should be able to create, update, or delete tasks.
+Refer to earlier message for curl examples on registering, logging in, and calling task endpoints with the `Authorization` header.
 
-4. Documentation:
+## Logging
 
-* Provide clear and concise API documentation, including examples of requests and responses.
-* Use any documentation tool of your choice (e.g., Swagger, ReDoc).
+Logs are written to `./logs/app.log` by default. Ensure the `logs` directory exists or create it.
 
-5. Testing:
+## License
 
-* Write unit tests to ensure the correctness of your API endpoints.
-* Include instructions on how to run the tests.
-
-## Bonus Points (Optional):
-
-* Implement pagination for the list of tasks.
-* Add filtering options for tasks (e.g., filter by completed status).
-* Include user roles (e.g., admin, regular user) with different permissions.
-
-## Submission:
-
-* Share your codebase via a version control system (e.g., GitHub) repo link over email.
-* Include a README.md file with instructions on how to set up and run the application.
-* Provide any additional notes or explanations you think are necessary.
-## Evaluation Criteria:
-
-* Code organization and structure.
-* Correct implementation of CRUD operations.
-* User authentication and authorization.
-* Quality and coverage of tests.
-* Clarity and completeness of documentation.
+MIT License
